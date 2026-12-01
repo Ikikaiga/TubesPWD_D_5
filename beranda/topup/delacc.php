@@ -34,12 +34,10 @@ if (!$user) {
     die('User tidak ditemukan');
 }
 
-$isMatch =
-    ($passwordInput === $user['password']) ||
-    password_verify(
-        $passwordInput,
-        $user['password']
-    );
+$isMatch = password_verify(
+    $passwordInput,
+    $user['password']
+);
 
 if (!$isMatch) {
     die('Password salah');
@@ -95,4 +93,4 @@ header(
 );
 
 exit;
-?>
+?>

@@ -24,7 +24,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     // Memverifikasi kecocokan kata sandi lalu menyimpan sesi dan cookie sebelum masuk ke beranda.
     if ($row = mysqli_fetch_assoc($result)) {
-        $isMatch = ($password === $row['password']) || (password_verify($password, $row['password']));
+        $isMatch = password_verify($password, $row['password']);
 
         if ($isMatch) {
             $_SESSION['user_id'] = $row['id'];

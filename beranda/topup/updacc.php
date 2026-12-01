@@ -74,12 +74,10 @@ if (isset($_POST['username'])) {
 
     if ($passwordBaru !== '') {
 
-        $isMatch =
-            ($currentPassword === $user['password']) ||
-            password_verify(
-                $currentPassword,
-                $user['password']
-            );
+        $isMatch = password_verify(
+            $currentPassword,
+            $user['password']
+        );
 
         if (!$isMatch) {
             die('Password saat ini salah');

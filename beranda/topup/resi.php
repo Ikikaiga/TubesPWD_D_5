@@ -22,6 +22,11 @@ if (!$data) {
     exit('Resi pembayaran tidak ditemukan.');
 }
 
+if (!isset($_SESSION['user_id']) || (int)$data['user_id'] !== (int)$_SESSION['user_id']) {
+    http_response_code(403);
+    exit('Anda tidak memiliki akses ke resi ini.');
+}
+
 // Mengurai data akun game pelanggan dari format JSON menjadi array untuk ditampilkan di resi.
 $account = json_decode($data['user_game'], true);
 if (!is_array($account)) {
