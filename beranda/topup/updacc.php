@@ -137,8 +137,11 @@ $_SESSION['username'] = $username;
 setcookie(
     'user_name',
     $username,
-    time() + (86400 * 30),
-    '/'
+    [
+        'expires' => time() + (86400 * 30),
+        'path' => '/',
+        'samesite' => 'Lax'
+    ]
 );
 
 mysqli_stmt_close($stmt);

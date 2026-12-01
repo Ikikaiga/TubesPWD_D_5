@@ -27,13 +27,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $isMatch = password_verify($password, $row['password']);
 
         if ($isMatch) {
+            session_regenerate_id(true);
             $_SESSION['user_id'] = $row['id'];
             $_SESSION['username'] = $row['username'];
 
             $remember = !empty($_POST['remember']);
             $expire = $remember ? (time() + (3600 * 24 * 30)) : (time() + (3600 * 24));
-            setcookie('user_name', $row['username'], $expire, '/');
-            setcookie('user_id', (string)$row['id'], $expire, '/');
+            setcookie('user_name', $row['username'], ['expires' => $expire, 'path' => '/', 'samesite' => 'Lax']);
+            setcookie('user_id', (string)$row['id'], ['expires' => $expire, 'path' => '/', 'httponly' => true, 'samesite' => 'Lax']);
 
             header("Location: ../beranda/topup/index.xhtml");
             exit;
