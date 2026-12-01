@@ -1,6 +1,10 @@
 <?php
 session_start();
 require __DIR__ . '/configResiPhp/payment_db.php';
+if (!isset($_SESSION['user_id'])) {
+    http_response_code(401);
+    exit('Silakan login terlebih dahulu.');
+}
 if ($_SERVER['REQUEST_METHOD'] !== 'POST' ||
     empty($_SESSION['payment_order']) ||
     !hash_equals($_SESSION['payment_csrf'] ?? '', $_POST['csrf'] ?? '')) {
@@ -43,7 +47,7 @@ try {
         "INSERT INTO transactions
         (invoice_no, user_id, nama_pelanggan, game, item_name, user_game,
          amount, payment_method, bank, va_number, status)
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'PAID')"
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'PENDING')"
     );
     $stmt->bind_param(
         'sissssdsss',
@@ -58,7 +62,7 @@ try {
     header('Location: resi.php?invoice=' . urlencode($invoice));
     exit;
 } catch (mysqli_sql_exception $e) {
+    error_log('Payment process DB error: ' . $e->getMessage());
     http_response_code(500);
-    exit('Gagal menyimpan transaksi ke database. Periksa struktur tabel transactions. Detail: ' .
-         htmlspecialchars($e->getMessage(), ENT_QUOTES, 'UTF-8'));
+    exit('Gagal menyimpan transaksi ke database. Silakan coba lagi.');
 }

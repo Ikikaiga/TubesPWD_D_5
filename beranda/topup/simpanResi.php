@@ -2,24 +2,31 @@
 session_start();
 include "koneksi.php";
 
-// Memastikan skrip hanya dapat diakses melalui pengiriman formulir POST.
+// Memastikan skrip hanya dapat diakses melalui pengiriman formulir POST oleh user yang sudah login.
 if ($_SERVER["REQUEST_METHOD"] !== "POST") {
+    http_response_code(405);
     exit("Akses tidak valid");
 }
 
-// Mengambil dan memvalidasi data pesanan serta metode pembayaran dari input POST.
-$invoice = "INV" . date("YmdHis") .
-           rand(100, 999);
+if (!isset($_SESSION['user_id'])) {
+    http_response_code(401);
+    exit("Silakan login terlebih dahulu.");
+}
 
-$nama = trim($_POST['nama'] ?? '');
-$game = trim($_POST['game'] ?? '');
-$item = trim($_POST['item'] ?? '');
-$user_game = trim($_POST['user_game'] ?? '');
+if (empty($_SESSION['payment_order']) || !hash_equals($_SESSION['payment_csrf'] ?? '', $_POST['csrf'] ?? '')) {
+    http_response_code(403);
+    exit("Sesi pembayaran tidak valid atau sudah berakhir.");
+}
 
-$amount = filter_var(
-    $_POST['amount'] ?? null,
-    FILTER_VALIDATE_FLOAT
-);
+// Mengambil data pesanan terverifikasi dari sesi server (bukan harga dari POST client).
+$order = $_SESSION['payment_order'];
+$invoice = $order['invoice'] ?? ("INV" . date("YmdHis") . rand(100, 999));
+
+$nama = $_SESSION['username'] ?? trim($_POST['nama'] ?? '');
+$game = $order['game'] ?? '';
+$item = $order['item'] ?? '';
+$user_game = isset($order['account']) ? json_encode($order['account'], JSON_UNESCAPED_UNICODE) : trim($_POST['user_game'] ?? '');
+$amount = (float) ($order['amount'] ?? 0);
 
 $method = $_POST['payment_method'] ?? '';
 $bank = $_POST['bank'] ?? null;
@@ -65,7 +72,7 @@ $stmt = mysqli_prepare($koneksi, "
         va_number,
         status
     )
-    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'PAID')
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'PENDING')
 ");
 
 mysqli_stmt_bind_param(
@@ -91,6 +98,7 @@ if (mysqli_stmt_execute($stmt)) {
     exit;
 }
 
-echo "Gagal menyimpan transaksi: " .
-     mysqli_error($koneksi);
+error_log("Gagal menyimpan transaksi: " . mysqli_error($koneksi));
+http_response_code(500);
+echo "Gagal menyimpan transaksi. Silakan coba lagi.";
 ?>
