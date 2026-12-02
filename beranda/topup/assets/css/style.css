@@ -39,7 +39,7 @@ h2,.h2{font-size:20px;font-weight:900;margin:0 0 14px}
 .hero p{margin:0;color:var(--mute);font-size:18px}
 
 /* Daftar game: dua kolom ke bawah, kartu terakhir melebar info penting utk yg isi halaman pembayaran */
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;padding:20px 0 80px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;padding:20px 0 36px}
 .game{display:block;text-decoration:none;color:inherit;border-left:12px solid var(--c);transition:transform .15s,box-shadow .15s}
 .game:hover{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--ink)}
 .game:nth-child(odd):last-child{grid-column:1/-1}
@@ -138,15 +138,19 @@ select:focus{outline:none;background:#FFF6C2}
   display:flex;
   justify-content:center;
   align-items:center;
-  padding:0 0 60px;
+  max-height:0;
+  padding:0;
+  overflow:hidden;
   text-align:center;
   /* hidden until 3 scrolls */
   opacity:0;
-  transform:translateY(28px);
-  transition:opacity .5s ease, transform .5s ease;
+  transform:translateY(20px);
+  transition:opacity .5s ease, transform .5s ease, max-height .45s ease, padding .45s ease;
   pointer-events:none;
 }
 .doom-wrapper.doom-visible{
+  max-height:120px;
+  padding:8px 0 32px;
   opacity:1;
   transform:translateY(0);
   pointer-events:auto;
