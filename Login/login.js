@@ -89,16 +89,16 @@ function togglePw(id, btn) {
 
 // Menampilkan notifikasi toast sementara di layar sesuai pesan dan tipe peringatan.
 function showToast(msg, type) {
-  var toast = document.getElementById('toast');
-  toast.textContent = msg;
-  toast.className = (type || 'error') + ' show';
-  setTimeout(function() {
-    toast.className = '';
-  }, 3500);
+  var $toast = $('#toast');
+  $toast.text(msg).attr('class', (type || 'error') + ' show');
+  clearTimeout($toast.data('timer'));
+  $toast.data('timer', setTimeout(function() {
+    $toast.attr('class', '');
+  }, 3500));
 }
 
 // Membaca parameter error atau status logout pada URL untuk menampilkan notifikasi saat halaman dimuat.
-window.addEventListener('DOMContentLoaded', function() {
+$(document).ready(function() {
   var params = new URLSearchParams(window.location.search);
   var error = params.get('error');
   var msg = params.get('msg');
@@ -109,6 +109,8 @@ window.addEventListener('DOMContentLoaded', function() {
     showToast('Kata sandi yang Anda masukkan salah!', 'error');
   } else if (error === 'user_not_found') {
     showToast('Username atau Email tidak ditemukan!', 'error');
+  } else if (error === 'login_required') {
+    showToast('Login dulu sebelum lanjut top up!', 'error');
   }
 
   if (msg === 'logged_out') {

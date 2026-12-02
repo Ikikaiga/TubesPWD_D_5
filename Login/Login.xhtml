@@ -23,33 +23,36 @@
   <div class="form-side">
     <div class="form-inner">
       <div class="form-title">Selamat<br />Datang.</div>
-      <div class="form-sub">Masuk ke akun Anda</div>
+      <div class="form-sub">Masuk dulu biar langsung gas top up.</div>
       
       <form id="loginForm" action="login.php" method="post">
-        <div class="f-group">
-          <label class="f-label" for="username">Nama Pengguna / Email</label>
-          <input class="f-input" type="text" id="username" name="username" placeholder="cth: admin atau email@kampus.id" autocomplete="username" required="required" />
-        </div>
-        
-        <div class="f-group">
-          <label class="f-label" for="password">Kata Sandi</label>
-          <div class="pw-wrap">
-            <input class="f-input" type="password" id="password" name="password" placeholder="••••••••" autocomplete="current-password" required="required" />
-            <button type="button" class="pw-toggle" onclick="togglePw('password', this)" title="Tampilkan / Sembunyikan Password">
-              <span class="material-symbols-outlined">visibility</span>
-            </button>
+        <fieldset>
+          <legend class="sr-only">Form Masuk TOPUPIN</legend>
+          <div class="f-group">
+            <label class="f-label" for="username">Nama Pengguna / Email</label>
+            <input class="f-input" type="text" id="username" name="username" placeholder="cth: admin atau email@kampus.id" autocomplete="username" required="required" />
           </div>
-        </div>
+          
+          <div class="f-group">
+            <label class="f-label" for="password">Kata Sandi</label>
+            <div class="pw-wrap">
+              <input class="f-input" type="password" id="password" name="password" placeholder="••••••••" autocomplete="current-password" required="required" />
+              <button type="button" class="pw-toggle" onclick="togglePw('password', this)" title="Tampilkan / Sembunyikan Password">
+                <span class="material-symbols-outlined">visibility</span>
+              </button>
+            </div>
+          </div>
 
-        <div class="f-check">
-          <input type="checkbox" id="remember" name="remember" value="1" />
-          <label for="remember">Ingat Saya di Perangkat Ini</label>
-        </div>
+          <div class="f-check">
+            <input type="checkbox" id="remember" name="remember" value="1" />
+            <label for="remember">Ingat Saya di Perangkat Ini</label>
+          </div>
 
-        <button type="submit" id="submit" name="submit" class="f-btn">
-          <span>Masuk Sekarang</span>
-          <span class="material-symbols-outlined" style="font-size:18px;">arrow_forward</span>
-        </button>
+          <button type="submit" id="submit" name="submit" class="f-btn">
+            <span>Masuk Sekarang</span>
+            <span class="material-symbols-outlined" style="font-size:18px;">arrow_forward</span>
+          </button>
+        </fieldset>
       </form>
 
       <div class="f-switch">
@@ -61,6 +64,7 @@
 
 <div id="toast"></div>
 
+<script type="text/javascript" src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 <script type="text/javascript" src="login.js"></script>
 </body>
 </html>

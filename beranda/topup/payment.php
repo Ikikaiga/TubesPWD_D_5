@@ -37,7 +37,9 @@ $digits=substr(preg_replace('/\D/','',(string)crc32($invoice).(string)crc32(strr
 $va=[];
 foreach($banks as $b=>$prefix) $va[$b]=$prefix.$digits;
 ?>
-<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Pembayaran TOPUPIN</title>
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Pembayaran – TOPUPIN</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;600;800;900&display=swap">
 <link rel="stylesheet" href="assets/css/style.css"><link rel="stylesheet" href="assets/css/pembayaran.css"><link rel="stylesheet" href="assets/css/payment_extra.css">
 </head><body>
 <div class="bg" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -124,7 +126,7 @@ foreach($banks as $b=>$prefix) $va[$b]=$prefix.$digits;
         </div>
       </div>
 
-      <div id="qrisPanel" class="simple-panel" hidden>
+      <div id="qrisPanel" class="simple-panel" style="display:none;">
 
         <h2>Scan QRIS</h2>
 
@@ -145,7 +147,7 @@ foreach($banks as $b=>$prefix) $va[$b]=$prefix.$digits;
       </a>
 
       <p class="simulation-note">
-        Pembayaran simulasi untuk tugas PWD.
+        Simulasi checkout TOPUPIN — Tugas Besar PWD.
       </p>
 
     </form>
@@ -153,57 +155,62 @@ foreach($banks as $b=>$prefix) $va[$b]=$prefix.$digits;
   </section>
 </main>
 
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 <script>
-const form = document.getElementById('paymentForm');
-const bankPanel = document.getElementById('bankPanel');
-const qrisPanel = document.getElementById('qrisPanel');
-const errorMsg = document.getElementById('errorMsg');
+$(document).ready(function() {
+    var $form = $('#paymentForm');
+    var $bankPanel = $('#bankPanel');
+    var $qrisPanel = $('#qrisPanel');
+    var $errorMsg = $('#errorMsg');
 
-// Mengatur tampilan panel pilihan bank atau QRIS sesuai metode pembayaran yang dipilih.
-function updateMethod() {
-    const method = form.querySelector(
-        '[name="method"]:checked'
-    ).value;
+    // Mengatur tampilan panel pilihan bank atau QRIS sesuai metode pembayaran yang dipilih.
+    function updateMethod(animate) {
+        var method = $form.find('input[name="method"]:checked').val();
+        var isTransfer = method === 'TRANSFER_BANK';
 
-    const isTransfer = method === 'TRANSFER_BANK';
+        if (animate) {
+            if (isTransfer) {
+                $qrisPanel.stop(true, true).slideUp(180);
+                $bankPanel.stop(true, true).slideDown(180);
+            } else {
+                $bankPanel.stop(true, true).slideUp(180);
+                $qrisPanel.stop(true, true).slideDown(180);
+            }
+        } else {
+            if (isTransfer) {
+                $bankPanel.show();
+                $qrisPanel.hide();
+            } else {
+                $bankPanel.hide();
+                $qrisPanel.show();
+            }
+        }
 
-    bankPanel.hidden = !isTransfer;
-    qrisPanel.hidden = isTransfer;
-
-    form.querySelectorAll('[name="bank"]').forEach(bank => {
-        bank.disabled = !isTransfer;
-    });
-
-    errorMsg.textContent = '';
-}
-
-form.querySelectorAll('[name="method"]').forEach(el => {
-    el.addEventListener('change', updateMethod);
-});
-
-form.querySelectorAll('[name="bank"]').forEach(el => {
-    el.addEventListener('change', () => {
-        errorMsg.textContent = '';
-    });
-});
-
-// Memastikan bank tujuan sudah dipilih sebelum formulir pembayaran dikirimkan.
-form.addEventListener('submit', function(e) {
-    const method = form.querySelector(
-        '[name="method"]:checked'
-    );
-
-    const bank = form.querySelector(
-        '[name="bank"]:checked'
-    );
-
-    if (method.value === 'TRANSFER_BANK' && !bank) {
-        e.preventDefault();
-        errorMsg.textContent = 'Silakan pilih bank tujuan.';
+        $form.find('input[name="bank"]').prop('disabled', !isTransfer);
+        $errorMsg.text('');
     }
-});
 
-updateMethod();
+    $form.find('input[name="method"]').change(function() {
+        updateMethod(true);
+    });
+
+    $form.find('input[name="bank"]').change(function() {
+        $errorMsg.text('');
+    });
+
+    // Memastikan bank tujuan sudah dipilih sebelum formulir pembayaran dikirimkan.
+    $form.submit(function(e) {
+        var method = $form.find('input[name="method"]:checked').val();
+        var bank = $form.find('input[name="bank"]:checked').val();
+
+        if (method === 'TRANSFER_BANK' && !bank) {
+            e.preventDefault();
+            $errorMsg.text('Silakan pilih bank tujuan.');
+        }
+    });
+
+    updateMethod(false);
+});
 </script>
 
 </body>

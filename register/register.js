@@ -110,13 +110,12 @@ function togglePw(id, btn) {
 
 // Menampilkan notifikasi toast sementara di layar sesuai pesan dan status yang diberikan.
 function showToast(msg, type) {
-  var t = document.getElementById('toast');
-  t.textContent = msg;
-  t.className = 'show ' + (type || 'info');
-  clearTimeout(t._t);
-  t._t = setTimeout(function() {
-    t.className = '';
-  }, 3500);
+  var $t = $('#toast');
+  $t.text(msg).attr('class', 'show ' + (type || 'info'));
+  clearTimeout($t.data('timer'));
+  $t.data('timer', setTimeout(function() {
+    $t.attr('class', '');
+  }, 3500));
 }
 
 // Mengarahkan pengguna ke halaman lain dengan efek animasi keluar.
@@ -149,7 +148,7 @@ function launchExpandTransition(btnEl, targetUrl) {
 }
 
 // Memeriksa parameter URL untuk notifikasi serta memasang validasi input formulir registrasi saat halaman dimuat.
-window.addEventListener('DOMContentLoaded', function() {
+$(document).ready(function() {
   var params = new URLSearchParams(window.location.search);
   var error = params.get('error');
   var msg = params.get('msg');
@@ -167,29 +166,30 @@ window.addEventListener('DOMContentLoaded', function() {
   }
 
   if (msg === 'registered') {
-    var registerBtn = document.querySelector('#registerForm .f-btn');
+    var registerBtn = $('#registerForm .f-btn')[0];
     showToast('Pendaftaran berhasil — Silakan masuk', 'success');
     setTimeout(function() {
       launchExpandTransition(registerBtn, '../Login/Login.xhtml');
     }, 800);
   }
 
-  var form = document.getElementById('registerForm');
-  if (form) {
-    var regUser = document.getElementById('regUser');
-    if (regUser) {
-      regUser.addEventListener('input', function() {
-        if (regUser.value.indexOf('@') !== -1) {
-          regUser.value = regUser.value.replace(/@/g, '');
+  var $form = $('#registerForm');
+  if ($form.length) {
+    var $regUser = $('#regUser');
+    if ($regUser.length) {
+      $regUser.on('input', function() {
+        var val = $regUser.val();
+        if (val.indexOf('@') !== -1) {
+          $regUser.val(val.replace(/@/g, ''));
           showToast('Username tidak boleh berupa email!', 'error');
         }
       });
     }
 
-    form.addEventListener('submit', function(e) {
-      var u = document.getElementById('regUser').value.trim();
-      var p = document.getElementById('regPass').value;
-      var c = document.getElementById('regConfirm').value;
+    $form.submit(function(e) {
+      var u = $('#regUser').val().trim();
+      var p = $('#regPass').val();
+      var c = $('#regConfirm').val();
 
       if (!u || !p || !c) {
         e.preventDefault();
@@ -199,7 +199,7 @@ window.addEventListener('DOMContentLoaded', function() {
       if (u.indexOf('@') !== -1) {
         e.preventDefault();
         showToast('Username tidak boleh berupa email!', 'error');
-        document.getElementById('regUser').focus();
+        $('#regUser').focus();
         return;
       }
       if (u.length < 3) {

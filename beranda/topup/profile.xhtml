@@ -60,7 +60,7 @@
                     </h1>
 
                     <p style="margin:0 0 12px 0;color:var(--mute);font-size:14px;">
-                        Personalisasi profil gamer Anda.
+                        Atur profil &amp; ID mabar kamu di sini.
                     </p>
 
                     <div class="avatar-actions">
@@ -96,45 +96,51 @@
 
             <form id="profileForm" action="updacc.php" method="post">
 
-                <input type="hidden" name="csrf" class="csrf-token" value="" />
+                <fieldset>
 
-                <div class="fields" style="margin-bottom:16px;">
+                    <legend class="sr-only">Form Profil Gamer</legend>
 
-                    <label class="f">
-                        Game Favorit
+                    <input type="hidden" name="csrf" class="csrf-token" value="" />
 
-                        <select id="gameFavorit" name="game_favorit">
+                    <div class="fields" style="margin-bottom:16px;">
 
-                            <option value="">Pilih Game</option>
-                            <option value="Mobile Legends">Mobile Legends</option>
-                            <option value="Valorant">Valorant</option>
-                            <option value="Steam Wallet">Steam Wallet</option>
-                            <option value="Roblox">Roblox</option>
-                            <option value="Warframe">Warframe</option>
+                        <label class="f">
+                            Game Favorit
 
-                        </select>
+                            <select id="gameFavorit" name="game_favorit">
 
-                    </label>
+                                <option value="">Pilih Game</option>
+                                <option value="Mobile Legends">Mobile Legends</option>
+                                <option value="Valorant">Valorant</option>
+                                <option value="Steam Wallet">Steam Wallet</option>
+                                <option value="Roblox">Roblox</option>
+                                <option value="Warframe">Warframe</option>
 
-                </div>
+                            </select>
 
-                <div class="fields" style="grid-template-columns:1fr;margin-bottom:20px;">
+                        </label>
 
-                    <label class="f">
-                        Bio Singkat
+                    </div>
 
-                        <textarea id="bio" name="bio" rows="3"
-                            placeholder="Contoh: MLBB enjoyer sejak season lama."></textarea>
+                    <div class="fields" style="grid-template-columns:1fr;margin-bottom:20px;">
 
-                    </label>
+                        <label class="f">
+                            Bio Singkat
 
-                </div>
+                            <textarea id="bio" name="bio" rows="3"
+                                placeholder="Contoh: MLBB enjoyer sejak season lama."></textarea>
 
-                <button type="submit" class="btn gold">
+                        </label>
 
-                    Simpan Profil
+                    </div>
 
-                </button>
+                    <button type="submit" class="btn gold">
+
+                        Simpan Profil
+
+                    </button>
+
+                </fieldset>
 
             </form>
 
@@ -150,52 +156,58 @@
 
             <form action="updacc.php" method="post">
 
-                <input type="hidden" name="csrf" class="csrf-token" value="" />
+                <fieldset>
 
-                <div class="fields" style="margin-bottom:16px;">
+                    <legend class="sr-only">Form Akun dan Keamanan</legend>
 
-                    <label class="f">
-                        Username
+                    <input type="hidden" name="csrf" class="csrf-token" value="" />
 
-                        <input type="text" id="username" name="username" placeholder="Masukkan username"
-                            required="required" />
+                    <div class="fields" style="margin-bottom:16px;">
 
-                    </label>
+                        <label class="f">
+                            Username
 
-                    <label class="f">
-                        Email
+                            <input type="text" id="username" name="username" placeholder="Masukkan username"
+                                required="required" />
 
-                        <input type="email" id="email" name="email" placeholder="email@example.com" />
+                        </label>
 
-                    </label>
+                        <label class="f">
+                            Email
 
-                </div>
+                            <input type="email" id="email" name="email" placeholder="email@example.com" />
 
-                <div class="fields" style="margin-bottom:20px;">
+                        </label>
 
-                    <label class="f">
-                        Password Baru
+                    </div>
 
-                        <input type="password" id="passwordBaru" name="password_baru"
-                            placeholder="Kosongkan jika tidak ingin mengganti password" />
+                    <div class="fields" style="margin-bottom:20px;">
 
-                    </label>
+                        <label class="f">
+                            Password Baru
 
-                    <label class="f">
-                        Password Saat Ini
+                            <input type="password" id="passwordBaru" name="password_baru"
+                                placeholder="Kosongkan jika tidak ingin mengganti password" />
 
-                        <input type="password" id="currentPassword" name="current_password" placeholder="••••••••"
-                            required="required" />
+                        </label>
 
-                    </label>
+                        <label class="f">
+                            Password Saat Ini
 
-                </div>
+                            <input type="password" id="currentPassword" name="current_password" placeholder="••••••••"
+                                required="required" />
 
-                <button type="submit" class="btn gold">
+                        </label>
 
-                    Simpan Perubahan
+                    </div>
 
-                </button>
+                    <button type="submit" class="btn gold">
+
+                        Simpan Perubahan
+
+                    </button>
+
+                </fieldset>
 
             </form>
 
@@ -223,6 +235,7 @@
 
     <div id="toast"></div>
 
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
     <script src="assets/js/auth.js?v=2"></script>
     <script src="assets/js/profile.js"></script>
 

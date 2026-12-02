@@ -15,33 +15,36 @@
   <div class="form-side">
     <div class="form-inner">
       <div class="form-title">Buat<br />Akun.</div>
-      <div class="form-sub">Ayo topup sebanyak mungkin</div>
+      <div class="form-sub">Bikin akun bentar, mabar jalan terus.</div>
       <form id="registerForm" action="register.php" method="post">
-        <div class="f-group">
-          <label class="f-label" for="regUser">Nama Pengguna</label>
-          <input class="f-input" type="text" id="regUser" name="username" placeholder="minimal 3 karakter" autocomplete="username" required="required" />
-        </div>
-        <div class="f-group">
-          <label class="f-label" for="regPass">Kata Sandi</label>
-          <div class="pw-wrap">
-            <input class="f-input" type="password" id="regPass" name="password" placeholder="minimal 6 karakter" autocomplete="new-password" required="required" />
-            <button type="button" class="pw-toggle" onclick="togglePw('regPass', this)" title="Tampilkan / Sembunyikan Password">
-              <span class="material-symbols-outlined">visibility</span>
-            </button>
+        <fieldset>
+          <legend class="sr-only">Form Pendaftaran TOPUPIN</legend>
+          <div class="f-group">
+            <label class="f-label" for="regUser">Nama Pengguna</label>
+            <input class="f-input" type="text" id="regUser" name="username" placeholder="minimal 3 karakter" autocomplete="username" required="required" />
           </div>
-        </div>
-        <div class="f-group">
-          <label class="f-label" for="regConfirm">Konfirmasi Sandi</label>
-          <div class="pw-wrap">
-            <input class="f-input" type="password" id="regConfirm" name="confirm_password" placeholder="ulangi kata sandi" autocomplete="new-password" required="required" />
-            <button type="button" class="pw-toggle" onclick="togglePw('regConfirm', this)" title="Tampilkan / Sembunyikan Password">
-              <span class="material-symbols-outlined">visibility</span>
-            </button>
+          <div class="f-group">
+            <label class="f-label" for="regPass">Kata Sandi</label>
+            <div class="pw-wrap">
+              <input class="f-input" type="password" id="regPass" name="password" placeholder="minimal 6 karakter" autocomplete="new-password" required="required" />
+              <button type="button" class="pw-toggle" onclick="togglePw('regPass', this)" title="Tampilkan / Sembunyikan Password">
+                <span class="material-symbols-outlined">visibility</span>
+              </button>
+            </div>
           </div>
-        </div>
-        <button type="submit" id="submit" name="submit" class="f-btn">
-          <span>Daftar</span><span class="material-symbols-outlined" style="font-size:18px;">how_to_reg</span>
-        </button>
+          <div class="f-group">
+            <label class="f-label" for="regConfirm">Konfirmasi Sandi</label>
+            <div class="pw-wrap">
+              <input class="f-input" type="password" id="regConfirm" name="confirm_password" placeholder="ulangi kata sandi" autocomplete="new-password" required="required" />
+              <button type="button" class="pw-toggle" onclick="togglePw('regConfirm', this)" title="Tampilkan / Sembunyikan Password">
+                <span class="material-symbols-outlined">visibility</span>
+              </button>
+            </div>
+          </div>
+          <button type="submit" id="submit" name="submit" class="f-btn">
+            <span>Daftar</span><span class="material-symbols-outlined" style="font-size:18px;">how_to_reg</span>
+          </button>
+        </fieldset>
       </form>
       <div class="f-switch">Sudah punya akun? <a href="../Login/Login.xhtml" onclick="goTo('../Login/Login.xhtml'); return false;">Masuk di sini</a></div>
     </div>
@@ -59,9 +62,10 @@
 <div id="toast"></div>
 <div class="expand-overlay" id="expandOverlay">
   <span class="expand-label"></span>
-  <span class="expand-welcome">Akun Dibuat! ✨</span>
+  <span class="expand-welcome">Akun Siap, Gas!</span>
 </div>
 
+<script type="text/javascript" src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 <script type="text/javascript" src="register.js"></script>
 </body>
 </html>

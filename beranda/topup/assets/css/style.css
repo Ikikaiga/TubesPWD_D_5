@@ -7,19 +7,11 @@ body{margin:0;font:400 16px/1.5 "Work Sans",system-ui,sans-serif;color:var(--ink
 button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 
-/* Latar putih dengan gelombang abu-abu yang bergerak halus -adam */
-.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;background:#fff}
-.bg i{position:absolute;left:-25%;width:150%;height:60%;border-radius:45% 55% 50% 50%/60% 50% 50% 40%;
-  background:linear-gradient(120deg,rgba(0,0,0,.05),rgba(0,0,0,.10));filter:blur(14px);will-change:transform}
-.bg i:nth-child(1){top:-10%;animation:drift 22s ease-in-out infinite alternate}
-.bg i:nth-child(2){top:30%;background:linear-gradient(60deg,rgba(0,0,0,.03),rgba(0,0,0,.09));animation:drift 30s ease-in-out -8s infinite alternate-reverse}
-.bg i:nth-child(3){top:62%;animation:drift 26s ease-in-out -14s infinite alternate}
-@keyframes drift{
-  0%{transform:translate3d(-6%,0,0) rotate(-4deg) scale(1)}
-  50%{transform:translate3d(4%,6%,0) rotate(3deg) scale(1.08);border-radius:55% 45% 40% 60%/45% 60% 40% 55%}
-  100%{transform:translate3d(8%,-4%,0) rotate(-2deg) scale(1.02)}}
+/* Latar pola titik brutalist tipis */
+.bg{position:fixed;inset:0;z-index:-1;background:#fff radial-gradient(rgba(17,17,17,.12) 1px,transparent 1px);background-size:22px 22px}
+.bg i{display:none}
 
-.top{background:rgba(255,255,255,.9);border-bottom:var(--line);position:sticky;top:0;z-index:5;backdrop-filter:blur(6px)}
+.top{background:#fff;border-bottom:var(--line);position:sticky;top:0;z-index:5}
 .bar0{display:flex;align-items:center;justify-content:space-between;gap:12px;height:60px}
 .logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:22px;letter-spacing:.02em;text-decoration:none;color:var(--ink)}
 .logo-box{display:grid;place-items:center;width:34px;height:34px;background:var(--gold);border:var(--line);box-shadow:3px 3px 0 var(--ink)}
@@ -54,6 +46,9 @@ h2,.h2{font-size:20px;font-weight:900;margin:0 0 14px}
 /* Halaman pemesanan cihuy */
 .back{display:inline-block;margin:22px 0 14px;font-weight:700;color:var(--ink)}
 #page form{display:grid;gap:22px}
+fieldset{border:none;padding:0;margin:0;min-width:0}
+#page form fieldset{display:grid;gap:22px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 #page{padding-bottom:40px}
 .banner{position:relative;margin-bottom:22px;border-left:12px solid var(--c)}
 .banner img{display:block;width:100%;aspect-ratio:21/9;object-fit:cover}
@@ -97,7 +92,7 @@ select:focus{outline:none;background:#FFF6C2}
   .game{border-left-width:8px}
   .meta{flex-direction:column;align-items:flex-start;gap:8px;padding:10px 12px 12px}
   .go{display:none}
-  .game:last-child .ph{aspect-ratio:16/9}
+  .game:nth-child(odd):last-child .ph{aspect-ratio:16/9}
   .bar .btn{width:100%;text-align:center}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

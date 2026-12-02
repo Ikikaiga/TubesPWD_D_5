@@ -43,15 +43,25 @@ function h($value) {
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Resi Pembayaran TOPUPIN</title>
+<title>Resi Pembayaran – TOPUPIN</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;600;800;900&display=swap">
 <style>
-*{box-sizing:border-box}body{font-family:Arial,sans-serif;background:#f2f2f2;padding:30px;color:#222}
-.resi{max-width:560px;margin:auto;background:#fff;padding:30px;border-radius:12px;box-shadow:0 2px 10px #ccc}
-h2,h3{text-align:center}.row{display:flex;justify-content:space-between;gap:16px;padding:9px 0}
-.row span:last-child{text-align:right;overflow-wrap:anywhere}hr{border:0;border-top:1px dashed #aaa;margin:14px 0}
-.total{font-size:21px;font-weight:bold}.status{color:green;font-weight:bold}
-button,.back{display:block;width:100%;padding:13px;margin-top:12px;border:0;border-radius:7px;text-align:center;text-decoration:none;cursor:pointer;background:#dca52c;color:#111;font-weight:bold}
-.back{background:#eee}@media print{body{background:#fff;padding:0}.resi{box-shadow:none}button,.back{display:none}}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Work Sans",system-ui,sans-serif;background:#fff radial-gradient(rgba(17,17,17,.12) 1px,transparent 1px);background-size:22px 22px;padding:32px 16px;color:#111}
+.resi{max-width:560px;margin:auto;background:#fff;padding:28px;border:2px solid #111;border-radius:0;box-shadow:6px 6px 0 #111}
+h2{margin:0 0 4px;text-align:center;font-weight:900;font-size:26px;letter-spacing:.02em}
+h3{margin:0 0 14px;text-align:center;font-weight:800;font-size:14px;letter-spacing:.08em;color:#5b5b5b}
+.row{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:9px 0}
+.row span:last-child,.row strong:last-child{text-align:right;overflow-wrap:anywhere}
+hr{border:0;border-top:2px dashed #111;margin:16px 0}
+.total{font-size:22px;font-weight:900}
+.status{display:inline-block;background:#FFF6C2;border:2px solid #111;padding:2px 10px;font-size:13px;font-weight:800;color:#111}
+button,.back{display:block;width:100%;padding:13px;margin-top:12px;border:2px solid #111;border-radius:0;box-shadow:3px 3px 0 #111;text-align:center;text-decoration:none;cursor:pointer;background:#F5C800;color:#111;font:800 15px/1.2 "Work Sans",system-ui,sans-serif;transition:transform .12s,box-shadow .12s}
+.back{background:#fff}
+button:hover,.back:hover{transform:translate(2px,2px);box-shadow:1px 1px 0 #111}
+@media print{body{background:#fff;padding:0}.resi{box-shadow:none;border:2px solid #111}button,.back{display:none}}
 </style>
 </head>
 <body>
@@ -73,7 +83,7 @@ button,.back{display:block;width:100%;padding:13px;margin-top:12px;border:0;bord
 <div class="row"><span>Status</span><span class="status"><?=h($data['status'])?></span></div>
 <hr>
 <div class="row total"><span>Total</span><span>Rp <?=number_format((float)$data['amount'], 0, ',', '.')?></span></div>
-<p style="text-align:center">Terima kasih telah melakukan transaksi di TOPUPIN!</p>
+<p style="text-align:center;color:#5b5b5b;font-size:14px">Sip, pesanan tercatat. Simpan resi ini kalau sewaktu-waktu dibutuhkan.</p>
 <button onclick="window.print()">CETAK RESI</button>
 <a class="back" href="index.xhtml">Kembali ke TOPUPIN</a>
 </div>
