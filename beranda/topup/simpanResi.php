@@ -1,6 +1,6 @@
 <?php
-session_start();
-include "koneksi.php";
+require_once __DIR__ . '/../../session_init.php';
+require __DIR__ . '/../../koneksi.php';
 
 // Memastikan skrip hanya dapat diakses melalui pengiriman formulir POST oleh user yang sudah login.
 if ($_SERVER["REQUEST_METHOD"] !== "POST") {
@@ -57,7 +57,7 @@ if ($method === 'TRANSFER_BANK') {
 $user_id = $_SESSION['user_id'] ?? null;
 
 // Menyimpan data transaksi yang sudah tervalidasi ke tabel transactions lalu mengarahkan ke halaman resi.
-$stmt = mysqli_prepare($koneksi, "
+$stmt = mysqli_prepare($conn, "
     INSERT INTO transactions
     (
         invoice_no,
@@ -98,7 +98,7 @@ if (mysqli_stmt_execute($stmt)) {
     exit;
 }
 
-error_log("Gagal menyimpan transaksi: " . mysqli_error($koneksi));
+error_log("Gagal menyimpan transaksi: " . mysqli_error($conn));
 http_response_code(500);
 echo "Gagal menyimpan transaksi. Silakan coba lagi.";
 ?>

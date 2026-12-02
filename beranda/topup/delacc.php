@@ -1,9 +1,20 @@
 <?php
-session_start();
+require_once __DIR__ . '/../../session_init.php';
 require '../../koneksi.php';
 
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    http_response_code(405);
+    die('Metode tidak valid');
+}
+
 if (!isset($_SESSION['user_id'])) {
+    http_response_code(401);
     die('Belum login');
+}
+
+if (!hash_equals($_SESSION['account_csrf'] ?? '', $_POST['csrf'] ?? '')) {
+    http_response_code(403);
+    die('Sesi tidak valid, silakan muat ulang halaman');
 }
 
 $id = $_SESSION['user_id'];
@@ -21,7 +32,9 @@ $stmt = mysqli_prepare(
 );
 
 if (!$stmt) {
-    die('Query error: ' . mysqli_error($conn));
+    error_log('delacc.php select prepare error: ' . mysqli_error($conn));
+    http_response_code(500);
+    die('Terjadi kesalahan pada server');
 }
 
 mysqli_stmt_bind_param($stmt, "i", $id);
@@ -50,7 +63,9 @@ $delete = mysqli_prepare(
 );
 
 if (!$delete) {
-    die('Query error: ' . mysqli_error($conn));
+    error_log('delacc.php delete prepare error: ' . mysqli_error($conn));
+    http_response_code(500);
+    die('Terjadi kesalahan pada server');
 }
 
 mysqli_stmt_bind_param($delete, "i", $id);

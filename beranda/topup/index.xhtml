@@ -25,8 +25,50 @@
   </section>
   <section class="grid" id="games"></section>
 </main>
+
+<div class="doom-wrapper" id="doomWrap" aria-hidden="true">
+  <a href="../unknown.xhtml" class="doom-link" title="?????">
+    <img src="assets/img/unknown.png" alt="Unknown" class="doom-logo"/>
+  </a>
+</div>
 <script src="assets/js/games.js"></script>
 <script src="assets/js/home.js"></script>
 <script src="assets/js/auth.js?v=2"></script>
+<script>
+(function(){
+  var wrap = document.getElementById('doomWrap');
+  var wheelCount = 0;
+  var revealed = false;
+  var cooldown = false;
+  var hitBottom = false;
+
+  function isAtBottom(){
+    return (window.innerHeight + window.scrollY) >= (document.body.scrollHeight - 4);
+  }
+
+  function reveal(){
+    if(revealed) return;
+    wrap.classList.add('doom-visible');
+    wrap.setAttribute('aria-hidden','false');
+    revealed = true;
+    window.removeEventListener('wheel', onWheel);
+  }
+
+  function onWheel(e){
+    if(revealed) return;
+    if(e.deltaY > 0){ if(isAtBottom()) hitBottom = true; }
+    if(!hitBottom) return;
+    if(e.deltaY > 0){
+      if(cooldown) return;
+      cooldown = true;
+      setTimeout(function(){ cooldown = false; }, 400);
+      wheelCount++;
+      if(wheelCount >= 3) reveal();
+    }
+  }
+
+  window.addEventListener('wheel', onWheel, {passive:true});
+})();
+</script>
 </body>
 </html>

@@ -35,6 +35,7 @@
     ];
 
     var usernameSekarang = "";
+    var csrfToken = "";
 
     function tampilkanFoto(namaFile) {
 
@@ -160,6 +161,7 @@
         var formData = new FormData();
 
         formData.append("aksi", "upload");
+        formData.append("csrf", csrfToken);
         formData.append("foto", file);
 
         kirimFoto(formData, "Foto profil diperbarui");
@@ -175,6 +177,7 @@
         var formData = new FormData();
 
         formData.append("aksi", "hapus");
+        formData.append("csrf", csrfToken);
 
         kirimFoto(formData, "Foto profil dihapus");
 
@@ -232,6 +235,11 @@
                 }
 
                 var data = result.data;
+
+                csrfToken = result.csrf || "";
+                document.querySelectorAll(".csrf-token").forEach(function (el) {
+                    el.value = csrfToken;
+                });
 
                 document.getElementById(
                     "viewUsername"
@@ -360,8 +368,17 @@ function konfirmasiHapusAkun() {
 
     form.appendChild(input);
 
+    var csrfEl = document.querySelector(".csrf-token");
+    if (csrfEl && csrfEl.value) {
+        var csrfInput = document.createElement("input");
+        csrfInput.type = "hidden";
+        csrfInput.name = "csrf";
+        csrfInput.value = csrfEl.value;
+        form.appendChild(csrfInput);
+    }
+
     document.body.appendChild(form);
 
     form.submit();
 
-}
+}

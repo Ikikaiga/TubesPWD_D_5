@@ -1,5 +1,9 @@
 <?php
-session_start();
+require_once __DIR__ . '/../../session_init.php';
+if (!isset($_SESSION['user_id'])) {
+    header('Location: ../../Login/Login.xhtml?error=login_required');
+    exit;
+}
 require __DIR__ . '/configResiPhp/payment_db.php';
 
 // Mendefinisikan katalog paket dan harga resmi di sisi server untuk mencegah manipulasi harga.

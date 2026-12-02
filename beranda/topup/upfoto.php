@@ -1,5 +1,5 @@
 <?php
-session_start();
+require_once __DIR__ . '/../../session_init.php';
 require '../../koneksi.php';
 
 header('Content-Type: application/json');
@@ -51,6 +51,11 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     keluar(false, 'Metode tidak valid');
 }
 
+if (!hash_equals($_SESSION['account_csrf'] ?? '', $_POST['csrf'] ?? '')) {
+    http_response_code(403);
+    keluar(false, 'Sesi tidak valid, silakan muat ulang halaman');
+}
+
 $id = (int) $_SESSION['user_id'];
 $aksi = $_POST['aksi'] ?? 'upload';
 
@@ -69,7 +74,9 @@ $stmt = mysqli_prepare(
 );
 
 if (!$stmt) {
-    keluar(false, 'Query error: ' . mysqli_error($conn));
+    error_log('upfoto.php select prepare error: ' . mysqli_error($conn));
+    http_response_code(500);
+    keluar(false, 'Terjadi kesalahan pada server');
 }
 
 mysqli_stmt_bind_param($stmt, "i", $id);

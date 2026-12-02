@@ -1,5 +1,5 @@
 <?php
-session_start();
+require_once __DIR__ . '/../../session_init.php';
 require '../../koneksi.php';
 
 header('Content-Type: application/json');
@@ -22,9 +22,11 @@ $stmt = mysqli_prepare(
 );
 
 if (!$stmt) {
+    error_log('getacc.php prepare error: ' . mysqli_error($conn));
+    http_response_code(500);
     echo json_encode([
         'success' => false,
-        'message' => mysqli_error($conn)
+        'message' => 'Terjadi kesalahan pada server'
     ]);
     exit;
 }
@@ -39,7 +41,8 @@ if ($user) {
 
     echo json_encode([
         'success' => true,
-        'data' => $user
+        'data' => $user,
+        'csrf' => account_csrf_token()
     ]);
 
 } else {
@@ -53,4 +56,4 @@ if ($user) {
 
 mysqli_stmt_close($stmt);
 mysqli_close($conn);
-?>
+?>

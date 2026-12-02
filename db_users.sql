@@ -6,6 +6,9 @@ CREATE TABLE `akun` (
   `id` int(11) NOT NULL,
   `username` varchar(100) NOT NULL,
   `email` varchar(150) DEFAULT NULL,
+  `bio` text DEFAULT NULL,
+  `game_favorit` varchar(100) DEFAULT NULL,
+  `foto` varchar(255) DEFAULT NULL,
   `password` varchar(255) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 

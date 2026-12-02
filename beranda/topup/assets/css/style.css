@@ -42,9 +42,9 @@ h2,.h2{font-size:20px;font-weight:900;margin:0 0 14px}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;padding:20px 0 80px}
 .game{display:block;text-decoration:none;color:inherit;border-left:12px solid var(--c);transition:transform .15s,box-shadow .15s}
 .game:hover{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--ink)}
-.game:last-child{grid-column:1/-1}
+.game:nth-child(odd):last-child{grid-column:1/-1}
 .ph{aspect-ratio:16/9;overflow:hidden;border-bottom:var(--line);background:#ddd}
-.game:last-child .ph{aspect-ratio:21/8}
+.game:nth-child(odd):last-child .ph{aspect-ratio:21/8}
 .ph img{display:block;width:100%;height:100%;object-fit:cover}
 .meta{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px 16px}
 .gname{font-weight:900;font-size:clamp(18px,2.6vw,26px);line-height:1.15}
@@ -131,3 +131,27 @@ select:focus{outline:none;background:#FFF6C2}
   .avatar-init{font-size:36px}
   #viewUsername{font-size:22px;word-break:break-word}
 }
+
+/* Logo Doomsday – full-width centered, kecil, scroll-reveal */
+.doom-wrapper{
+  width:100%;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:0 0 60px;
+  text-align:center;
+  /* hidden until 3 scrolls */
+  opacity:0;
+  transform:translateY(28px);
+  transition:opacity .5s ease, transform .5s ease;
+  pointer-events:none;
+}
+.doom-wrapper.doom-visible{
+  opacity:1;
+  transform:translateY(0);
+  pointer-events:auto;
+}
+.doom-link{display:inline-block;text-decoration:none;padding:8px;border-radius:10px;transition:transform .25s cubic-bezier(.34,1.56,.64,1)}
+.doom-logo{display:block;width:60px;max-width:30vw;height:auto;margin:0 auto;filter:drop-shadow(0 3px 8px rgba(20,88,52,0.4));transition:transform .25s ease,filter .25s ease}
+.doom-link:hover{transform:scale(1.15) translateY(-3px)}
+.doom-link:hover .doom-logo{filter:drop-shadow(0 6px 18px rgba(20,88,52,0.8))}

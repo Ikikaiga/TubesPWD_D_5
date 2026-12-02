@@ -1,9 +1,20 @@
 <?php
-session_start();
+require_once __DIR__ . '/../../session_init.php';
 require '../../koneksi.php';
 
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    http_response_code(405);
+    die('Metode tidak valid');
+}
+
 if (!isset($_SESSION['user_id'])) {
+    http_response_code(401);
     die('Belum login');
+}
+
+if (!hash_equals($_SESSION['account_csrf'] ?? '', $_POST['csrf'] ?? '')) {
+    http_response_code(403);
+    die('Sesi tidak valid, silakan muat ulang halaman');
 }
 
 $id = $_SESSION['user_id'];
@@ -16,7 +27,9 @@ $stmt = mysqli_prepare(
 );
 
 if (!$stmt) {
-    die('Query error: ' . mysqli_error($conn));
+    error_log('updacc.php select prepare error: ' . mysqli_error($conn));
+    http_response_code(500);
+    die('Terjadi kesalahan pada server');
 }
 
 mysqli_stmt_bind_param($stmt, "i", $id);
@@ -72,15 +85,19 @@ if (isset($_POST['username'])) {
         die('Format email tidak valid');
     }
 
+    $isMatch = password_verify(
+        $currentPassword,
+        $user['password']
+    );
+
+    if (!$isMatch) {
+        die('Password saat ini salah');
+    }
+
     if ($passwordBaru !== '') {
 
-        $isMatch = password_verify(
-            $currentPassword,
-            $user['password']
-        );
-
-        if (!$isMatch) {
-            die('Password saat ini salah');
+        if (strlen($passwordBaru) < 6) {
+            die('Password baru minimal 6 karakter');
         }
 
         $passwordFinal = password_hash(
@@ -103,7 +120,9 @@ $update = mysqli_prepare(
 );
 
 if (!$update) {
-    die('Query error: ' . mysqli_error($conn));
+    error_log('updacc.php update prepare error: ' . mysqli_error($conn));
+    http_response_code(500);
+    die('Terjadi kesalahan pada server');
 }
 
 mysqli_stmt_bind_param(

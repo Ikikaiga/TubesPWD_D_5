@@ -1,276 +1,231 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
- "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 
 <html xmlns="http://www.w3.org/1999/xhtml" lang="id" xml:lang="id">
 
 <head>
-    <meta charset="utf-8"/>
-    <meta name="viewport" content="width=device-width,initial-scale=1"/>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Profil Saya – Topupin</title>
 
-    <link rel="stylesheet" href="assets/css/style.css"/>
+    <link rel="stylesheet" href="assets/css/style.css" />
 </head>
 
 <body>
 
-<div class="bg" aria-hidden="true">
-    <i></i><i></i><i></i>
-</div>
+    <div class="bg" aria-hidden="true">
+        <i></i><i></i><i></i>
+    </div>
 
-<header class="top">
-    <div class="wrap bar0">
+    <header class="top">
+        <div class="wrap bar0">
 
-        <a class="logo" href="index.xhtml">
-            <span class="logo-box">G</span>TOPUPIN
+            <a class="logo" href="index.xhtml">
+                <span class="logo-box">G</span>TOPUPIN
+            </a>
+
+            <div id="userNav" class="user-nav"></div>
+
+        </div>
+    </header>
+
+    <main class="wrap narrow" id="page">
+
+        <a class="back" href="index.xhtml">
+            Kembali ke beranda
         </a>
 
-        <div id="userNav" class="user-nav"></div>
+        <!-- PROFIL GAMER -->
 
-    </div>
-</header>
+        <div class="card pad">
 
-<main class="wrap narrow" id="page">
+            <!-- FOTO PROFIL (kiri) + NAMA (kanan) -->
 
-    <a class="back" href="index.xhtml">
-        Kembali ke beranda
-    </a>
+            <div class="profile-head">
 
-    <!-- PROFIL GAMER -->
+                <div class="avatar" id="avatarBox">
 
-    <div class="card pad">
+                    <img id="avatarImg" class="hide"
+                        src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
+                        alt="Foto profil" />
 
-        <!-- FOTO PROFIL (kiri) + NAMA (kanan) -->
-
-        <div class="profile-head">
-
-            <div class="avatar" id="avatarBox">
-
-                <img
-                    id="avatarImg"
-                    class="hide"
-                    src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
-                    alt="Foto profil"/>
-
-                <span id="avatarInit" class="avatar-init">?</span>
-
-            </div>
-
-            <div class="profile-info">
-
-                <h1 id="viewUsername" class="h2">
-                    Memuat Profil...
-                </h1>
-
-                <p style="margin:0 0 12px 0;color:var(--mute);font-size:14px;">
-                    Personalisasi profil gamer Anda.
-                </p>
-
-                <div class="avatar-actions">
-
-                    <button
-                        type="button"
-                        id="btnGantiFoto"
-                        class="btn sm">
-
-                        Ganti Foto
-
-                    </button>
-
-                    <button
-                        type="button"
-                        id="btnHapusFoto"
-                        class="btn sm hide">
-
-                        Hapus Foto
-
-                    </button>
-
-                    <input
-                        type="file"
-                        id="fotoInput"
-                        class="hide"
-                        accept="image/jpeg,image/png,image/webp,image/gif"/>
+                    <span id="avatarInit" class="avatar-init">?</span>
 
                 </div>
 
-                <span class="avatar-hint">
-                    JPG, PNG, WEBP, atau GIF. Maksimal 2 MB.
-                </span>
+                <div class="profile-info">
+
+                    <h1 id="viewUsername" class="h2">
+                        Memuat Profil...
+                    </h1>
+
+                    <p style="margin:0 0 12px 0;color:var(--mute);font-size:14px;">
+                        Personalisasi profil gamer Anda.
+                    </p>
+
+                    <div class="avatar-actions">
+
+                        <button type="button" id="btnGantiFoto" class="btn sm">
+
+                            Ganti Foto
+
+                        </button>
+
+                        <button type="button" id="btnHapusFoto" class="btn sm hide">
+
+                            Hapus Foto
+
+                        </button>
+
+                        <input type="file" id="fotoInput" class="hide"
+                            accept="image/jpeg,image/png,image/webp,image/gif" />
+
+                    </div>
+
+                    <span class="avatar-hint">
+                        JPG, PNG, WEBP, atau GIF. Maksimal 2 MB.
+                    </span>
+
+                </div>
 
             </div>
+
+            <hr style="border:none;border-top:var(--line);margin:20px 0;" />
+
+            <h2 class="h2">Profil Gamer</h2>
+
+            <form id="profileForm" action="updacc.php" method="post">
+
+                <input type="hidden" name="csrf" class="csrf-token" value="" />
+
+                <div class="fields" style="margin-bottom:16px;">
+
+                    <label class="f">
+                        Game Favorit
+
+                        <select id="gameFavorit" name="game_favorit">
+
+                            <option value="">Pilih Game</option>
+                            <option value="Mobile Legends">Mobile Legends</option>
+                            <option value="Valorant">Valorant</option>
+                            <option value="Steam Wallet">Steam Wallet</option>
+                            <option value="Roblox">Roblox</option>
+                            <option value="Warframe">Warframe</option>
+
+                        </select>
+
+                    </label>
+
+                </div>
+
+                <div class="fields" style="grid-template-columns:1fr;margin-bottom:20px;">
+
+                    <label class="f">
+                        Bio Singkat
+
+                        <textarea id="bio" name="bio" rows="3"
+                            placeholder="Contoh: MLBB enjoyer sejak season lama."></textarea>
+
+                    </label>
+
+                </div>
+
+                <button type="submit" class="btn gold">
+
+                    Simpan Profil
+
+                </button>
+
+            </form>
 
         </div>
 
-        <hr style="border:none;border-top:var(--line);margin:20px 0;" />
+        <!-- AKUN & KEAMANAN -->
 
-        <h2 class="h2">Profil Gamer</h2>
+        <div class="card pad" style="margin-top:20px;">
 
-        <form
-            id="profileForm"
-            action="updacc.php"
-            method="post">
+            <h2 class="h2">
+                Akun &amp; Keamanan
+            </h2>
 
-            <div class="fields" style="margin-bottom:16px;">
+            <form action="updacc.php" method="post">
 
-                <label class="f">
-                    Game Favorit
+                <input type="hidden" name="csrf" class="csrf-token" value="" />
 
-                    <select
-                        id="gameFavorit"
-                        name="game_favorit">
+                <div class="fields" style="margin-bottom:16px;">
 
-                        <option value="">Pilih Game</option>
-                        <option value="Mobile Legends">Mobile Legends</option>
-                        <option value="Valorant">Valorant</option>
-                        <option value="Steam Wallet">Steam Wallet</option>
-                        <option value="Roblox">Roblox</option>
-                        <option value="Warframe">Warframe</option>
+                    <label class="f">
+                        Username
 
-                    </select>
+                        <input type="text" id="username" name="username" placeholder="Masukkan username"
+                            required="required" />
 
-                </label>
+                    </label>
 
-            </div>
+                    <label class="f">
+                        Email
 
-            <div
-                class="fields"
-                style="grid-template-columns:1fr;margin-bottom:20px;">
+                        <input type="email" id="email" name="email" placeholder="email@example.com" />
 
-                <label class="f">
-                    Bio Singkat
+                    </label>
 
-                    <textarea
-                        id="bio"
-                        name="bio"
-                        rows="3"
-                        placeholder="Contoh: MLBB enjoyer sejak season lama."></textarea>
+                </div>
 
-                </label>
+                <div class="fields" style="margin-bottom:20px;">
 
-            </div>
+                    <label class="f">
+                        Password Baru
 
-            <button
-                type="submit"
-                class="btn gold">
+                        <input type="password" id="passwordBaru" name="password_baru"
+                            placeholder="Kosongkan jika tidak ingin mengganti password" />
 
-                Simpan Profil
+                    </label>
 
-            </button>
+                    <label class="f">
+                        Password Saat Ini
 
-        </form>
+                        <input type="password" id="currentPassword" name="current_password" placeholder="••••••••"
+                            required="required" />
 
-    </div>
+                    </label>
 
-    <!-- AKUN & KEAMANAN -->
+                </div>
 
-    <div class="card pad" style="margin-top:20px;">
+                <button type="submit" class="btn gold">
 
-        <h2 class="h2">
-            Akun &amp; Keamanan
-        </h2>
+                    Simpan Perubahan
 
-        <form
-            action="updacc.php"
-            method="post">
+                </button>
 
-            <div class="fields" style="margin-bottom:16px;">
+            </form>
 
-                <label class="f">
-                    Username
+            <hr style="border:none;border-top:var(--line);margin:24px 0;" />
 
-                    <input
-                        type="text"
-                        id="username"
-                        name="username"
-                        placeholder="Masukkan username"
-                        required="required"/>
+            <h2 class="h2" style="color:#ff4d4d;">
 
-                </label>
+                Danger Zone
 
-                <label class="f">
-                    Email
+            </h2>
 
-                    <input
-                        type="email"
-                        id="email"
-                        name="email"
-                        placeholder="email@example.com"/>
+            <p style="margin-bottom:16px;">
+                Menghapus akun akan menghapus seluruh data akun secara permanen dan tidak dapat dipulihkan kembali.
+            </p>
 
-                </label>
+            <button type="button" class="btn" onclick="konfirmasiHapusAkun()" style="background:#ff4d4d;color:#fff;">
 
-            </div>
-
-            <div class="fields" style="margin-bottom:20px;">
-
-                <label class="f">
-                    Password Baru
-
-                    <input
-                        type="password"
-                        id="passwordBaru"
-                        name="password_baru"
-                        placeholder="Kosongkan jika tidak ingin mengganti password"/>
-
-                </label>
-
-                <label class="f">
-                    Password Saat Ini
-
-                    <input
-                        type="password"
-                        id="currentPassword"
-                        name="current_password"
-                        placeholder="••••••••"
-                        required="required"/>
-
-                </label>
-
-            </div>
-
-            <button
-                type="submit"
-                class="btn gold">
-
-                Simpan Perubahan
+                Hapus Akun
 
             </button>
 
-        </form>
+        </div>
 
-        <hr style="border:none;border-top:var(--line);margin:24px 0;" />
+    </main>
 
-        <h2
-            class="h2"
-            style="color:#ff4d4d;">
+    <div id="toast"></div>
 
-            Danger Zone
-
-        </h2>
-
-        <p style="margin-bottom:16px;">
-            Menghapus akun akan menghapus seluruh data akun secara permanen dan tidak dapat dipulihkan kembali.
-        </p>
-
-        <button
-            type="button"
-            class="btn"
-            onclick="konfirmasiHapusAkun()"
-            style="background:#ff4d4d;color:#fff;">
-
-            Hapus Akun
-
-        </button>
-
-    </div>
-
-</main>
-
-<div id="toast"></div>
-
-<script src="assets/js/auth.js?v=2"></script>
-<script src="assets/js/profile.js"></script>
+    <script src="assets/js/auth.js?v=2"></script>
+    <script src="assets/js/profile.js"></script>
 
 </body>
 
-</html>
+</html>
